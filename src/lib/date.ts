@@ -20,5 +20,7 @@ export const formatDuration = (minutes: number) => {
     const h = Math.floor(minutes / 60)
     const m = minutes % 60
 
-    return h ? `${h}時間${m}分` : `${m}分`
+    return  h ? 
+                m ? `${h}時間${m}分` : `${h}時間` 
+            : `${m}分`
 }
