@@ -16,13 +16,15 @@ model User {
   id            String  @id @default(uuid(7))
   name          String
   email         String  @unique
-  emailValified Boolean @default(false) @map("email_valified")
+  emailVerified Boolean @default(false) @map("email_verified")
   image         String?
 
-  createdAt DateTime @default(now()) @map("created_at")
-  updatedAt DateTime @updatedAt @map("updated_at")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
 
   tasks Task[]
+
+  @@map("users")
 }
 
 enum TaskKind {
@@ -38,28 +40,29 @@ enum Priority {
 }
 
 model Task {
-  id     String @id @default(uuid(7))
+  id     String @id @default(uuid(7)) @db.Uuid
   userId String @map("user_id")
   user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   kind           TaskKind  @default(task)
   title          String
-  date           DateTime? //空なら保留
-  heldAt         DateTime  @map("held_at") //保留にした日時
-  startMinute    Int?      @map("start_minute") //開始時刻(分)
+  date           DateTime? @db.Date //空なら保留
+  heldAt         DateTime? @map("held_at") @db.Timestamptz(3) //保留にした日時
+  startMinute    Int?      @map("start_minute") @db.SmallInt //開始時刻(分)
   plannedMinutes Int       @default(30) @map("planned_minutes") //予定の時間(分)
   actualMinutes  Int?      @map("actual_minutes") //実際の時間(分)
 
-  dueDate      DateTime? @map("due_date")
+  dueDate      DateTime? @map("due_date") @db.Date
   priority     Priority  @default(none)
   memo         String    @default("")
-  completedAt  DateTime? @map("completed_at") //完了した日時、空なら未完了
+  completedAt  DateTime? @map("completed_at") @db.Timestamptz(3) //完了した日時、空なら未完了
   carryCount   Int       @default(0) @map("carry_count") //繰り越した回数
-  leftoverFrom DateTime? @map("leftover_from")
+  leftoverFrom DateTime? @map("leftover_from") @db.Date //元の日付
 
-  createdAt DateTime  @default(now()) @map("created_at")
-  updatedAt DateTime  @updatedAt @map("updated_at")
-  deletedAt DateTime? @map("deleted_at")
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+  deletedAt DateTime? @map("deleted_at") @db.Timestamptz(3)
 
   @@index([userId, date])
+  @@map("tasks")
 }
