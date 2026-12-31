@@ -22,7 +22,7 @@ const Page = async () => {
   })
 
   return (
-    <main className="flex flex-col mx-auto space-y-2 p-2 max-w-2xl">
+    <main className="flex flex-col w-full mx-auto space-y-2 p-2 max-w-2xl">
       <Card>
         <h1 className="text-3xl font-bold">{today.getUTCFullYear()}年{today.getUTCMonth() + 1}月</h1>
       </Card>
