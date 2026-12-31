@@ -105,7 +105,7 @@ erDiagram
 
     activeTimers {
         String userId PK, FK
-        String taskId PK, FK
+        String taskId FK, UK
         DateTime startedAt
     }
 

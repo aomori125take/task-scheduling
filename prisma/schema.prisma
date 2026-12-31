@@ -11,3 +11,55 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+model User {
+  id            String  @id @default(uuid(7))
+  name          String
+  email         String  @unique
+  emailValified Boolean @default(false) @map("email_valified")
+  image         String?
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  tasks Task[]
+}
+
+enum TaskKind {
+  task
+  event
+}
+
+enum Priority {
+  none
+  low
+  medium
+  high
+}
+
+model Task {
+  id     String @id @default(uuid(7))
+  userId String @map("user_id")
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  kind           TaskKind  @default(task)
+  title          String
+  date           DateTime? //空なら保留
+  heldAt         DateTime  @map("held_at") //保留にした日時
+  startMinute    Int?      @map("start_minute") //開始時刻(分)
+  plannedMinutes Int       @default(30) @map("planned_minutes") //予定の時間(分)
+  actualMinutes  Int?      @map("actual_minutes") //実際の時間(分)
+
+  dueDate      DateTime? @map("due_date")
+  priority     Priority  @default(none)
+  memo         String    @default("")
+  completedAt  DateTime? @map("completed_at") //完了した日時、空なら未完了
+  carryCount   Int       @default(0) @map("carry_count") //繰り越した回数
+  leftoverFrom DateTime? @map("leftover_from")
+
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+  deletedAt DateTime? @map("deleted_at")
+
+  @@index([userId, date])
+}
