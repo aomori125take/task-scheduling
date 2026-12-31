@@ -7,6 +7,11 @@ export const getToday = () => {
     );
 }
 
+// 曜日取得（0:日曜日〜6:土曜日）
+export const getDayOfWeek = (day: number) => {
+    return ["日", "月", "火", "水", "木", "金", "土"][day]
+}
+
 //分を(時間):(分)に変換 
 export const formatMinute = (minutes: number) => {
     const h = Math.floor(minutes / 60)

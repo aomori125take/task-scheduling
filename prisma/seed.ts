@@ -32,10 +32,22 @@ const main = async () => {
             },
             {
                 userId: DEMO_USER_ID,
+                title: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                date: getToday(),
+                startMinute: 340,
+            },
+            {
+                userId: DEMO_USER_ID,
+                title: "フルマラソンのために毎朝走る日課をがんばる朝活です",
+                date: getToday(),
+                startMinute: 240,
+            },
+            {
+                userId: DEMO_USER_ID,
                 title: "英語の勉強",
                 date: getToday(),
                 startMinute: 480,
-                plannedMinutes: 30,
+                plannedMinutes: 40,
                 actualMinutes: 30,
                 completedAt: new Date(new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Tokyo" }) + "T08:30:00+09:00"),
             },
