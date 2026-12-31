@@ -3,7 +3,7 @@ export const getToday = () => {
     return new Date(
         `${new Date().toLocaleDateString("sv-SE", {
             timeZone: "Asia/Tokyo",
-        })}T00:00:00+09:00`
+        })}T00:00:00Z`
     );
 }
 
@@ -15,9 +15,10 @@ export const formatMinute = (minutes: number) => {
     return `${h}:${String(m).padStart(2, "0")}`
 }
 
+//分を～時間～分に変換
 export const formatDuration = (minutes: number) => {
     const h = Math.floor(minutes / 60)
     const m = minutes % 60
 
-    return `${h}時間${m}分`
+    return h ? `${h}時間${m}分` : `${m}分`
 }

@@ -1,12 +1,15 @@
+export const dynamic = "force-dynamic"
+
 import { DEMO_USER_ID } from "@/lib/demo-user"
 import { prisma } from "@/lib/prisma"
 import TaskCard from "./components/task-card"
+import { getToday } from "@/lib/date"
 
 const Page = async () => {
   const tasks = await prisma.task.findMany({
     where: {
       userId: DEMO_USER_ID,
-      date: new Date("2027-01-01T00:00:00+09:00"),
+      date: getToday(),
       deletedAt: null
     },
     orderBy: {
