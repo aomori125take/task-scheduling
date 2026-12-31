@@ -14,3 +14,10 @@ export const formatMinute = (minutes: number) => {
 
     return `${h}:${String(m).padStart(2, "0")}`
 }
+
+export const formatDuration = (minutes: number) => {
+    const h = Math.floor(minutes / 60)
+    const m = minutes % 60
+
+    return `${h}時間${m}分`
+}
